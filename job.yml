@@ -1,0 +1,14 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: pi-calculator
+  namespace: dev
+spec:
+  template:
+    spec:
+      containers:
+      - name: pi
+        image: perl:5.34
+        command: ["perl",  "-Mbignum=bpi", "-wle", "print bpi(2000)"]
+      restartPolicy: OnFailure # Can be OnFailure or Never. Cannot be Always.
+  backoffLimit: 4 # The job will be marked as failed after 4 retries.

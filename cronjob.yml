@@ -1,0 +1,29 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: backup-cronjob-example
+spec:
+  # This schedule runs the job every minute.
+  schedule: "*/1 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: backup-container
+            image: busybox:1.36
+            # --- IMPORTANT ---
+            # Replace this command with your actual backup script.
+            # For example, you might run a shell script, a database dump command,
+            # or a tool like 'restic' or 'velero'.
+            command:
+            - /bin/sh
+            - -c
+            - echo "Simulating a backup at $(date)" && echo "Backup complete."
+          restartPolicy: OnFailure
+  # Optional: Prevents multiple jobs from running if one takes longer than a minute.
+  concurrencyPolicy: Forbid
+  # Optional: Keeps the last 3 successful job logs.
+  successfulJobsHistoryLimit: 3
+  # Optional: Keeps the last 1 failed job log.
+  failedJobsHistoryLimit: 1
